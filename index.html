@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Marketing Agent Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>AI Marketing Agent Dashboard</h1>
+        <p>Generate and save daily content ideas for your app in one place.</p>
+      </header>
+
+      <section class="panel input-panel">
+        <h2>App Details</h2>
+        <form id="app-form">
+          <label for="app-name">App Name</label>
+          <input id="app-name" type="text" placeholder="e.g. FocusFlow" required />
+
+          <label for="app-link">App Link</label>
+          <input id="app-link" type="url" placeholder="https://yourapp.com" required />
+
+          <button type="submit" class="primary">Generate Content</button>
+        </form>
+      </section>
+
+      <section class="grid">
+        <article class="panel output-panel">
+          <div class="panel-header">
+            <h3>Daily Marketing Ideas</h3>
+            <button class="copy-btn" data-copy-target="marketing-ideas">Copy</button>
+          </div>
+          <ul id="marketing-ideas" class="content-list"></ul>
+        </article>
+
+        <article class="panel output-panel">
+          <div class="panel-header">
+            <h3>TikTok Script</h3>
+            <button class="copy-btn" data-copy-target="tiktok-script">Copy</button>
+          </div>
+          <pre id="tiktok-script" class="content-block"></pre>
+        </article>
+
+        <article class="panel output-panel">
+          <div class="panel-header">
+            <h3>Instagram Post</h3>
+            <button class="copy-btn" data-copy-target="instagram-post">Copy</button>
+          </div>
+          <pre id="instagram-post" class="content-block"></pre>
+        </article>
+
+        <article class="panel output-panel">
+          <div class="panel-header">
+            <h3>SEO Blog Article</h3>
+            <button class="copy-btn" data-copy-target="seo-blog">Copy</button>
+          </div>
+          <pre id="seo-blog" class="content-block long"></pre>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Saved Content</h2>
+          <button id="save-content" class="primary" type="button">Save Current Content</button>
+        </div>
+        <p id="save-status" class="status" aria-live="polite"></p>
+        <div id="saved-items" class="saved-items"></div>
+      </section>
+    </main>
+
+    <template id="saved-item-template">
+      <article class="saved-card">
+        <header>
+          <h4 class="saved-title"></h4>
+          <button class="copy-btn small" data-role="copy-saved">Copy All</button>
+        </header>
+        <p class="saved-date"></p>
+        <details>
+          <summary>View saved content</summary>
+          <pre class="saved-body"></pre>
+        </details>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
